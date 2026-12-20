@@ -21,7 +21,6 @@
 }
 
 * { box-sizing:border-box; }
-
 html { scroll-behavior:smooth; }
 
 body {
@@ -305,18 +304,50 @@ footer {
 .leader-table {
   margin-top:10px;
   font-size:13px;
+  table-layout:fixed;
 }
 
 .leader-table th,
 .leader-table td {
   padding:9px 7px;
   font-size:12px;
+  overflow-wrap:anywhere;
+  vertical-align:top;
 }
 
 .leader-table .rank-name {
   font-weight:700;
   color:#936669;
   white-space:normal;
+}
+
+.leader-table th:first-child,
+.leader-table td:first-child {
+  text-align:center;
+  width:7%;
+}
+
+.leader-table th:nth-child(2),
+.leader-table td:nth-child(2) {
+  width:20%;
+}
+
+.leader-table th:nth-child(3),
+.leader-table td:nth-child(3) {
+  width:17%;
+  text-align:center;
+}
+
+.leader-table th:nth-child(4),
+.leader-table td:nth-child(4) {
+  width:19%;
+  text-align:center;
+}
+
+.leader-table th:last-child,
+.leader-table td:last-child {
+  width:37%;
+  text-align:left;
 }
 
 .leader-table tbody tr:nth-child(1) td {
@@ -329,7 +360,7 @@ footer {
   font-weight:650;
 }
 
-/* Ranglisten */
+/* Ranglisten: zwei Karten pro Reihe */
 #ranglisten .ranking-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -347,109 +378,51 @@ footer {
 
 #ranglisten .ranking-grid .leader-table {
   width:100%;
-  table-layout:fixed;
   margin-top:12px;
 }
 
-#ranglisten .ranking-grid .leader-table th,
-#ranglisten .ranking-grid .leader-table td {
-  padding:10px 6px;
-  vertical-align:top;
-  overflow-wrap:anywhere;
-  white-space:normal;
-  font-size:11px;
-}
-
-#ranglisten .ranking-grid .leader-table th:nth-child(1),
-#ranglisten .ranking-grid .leader-table td:nth-child(1) {
-  width:9%;
-  text-align:center;
-}
-
-#ranglisten .ranking-grid .leader-table th:nth-child(2),
-#ranglisten .ranking-grid .leader-table td:nth-child(2) {
-  width:19%;
-}
-
-#ranglisten .ranking-grid .leader-table th:nth-child(3),
-#ranglisten .ranking-grid .leader-table td:nth-child(3) {
-  width:17%;
-  text-align:center;
-}
-
-#ranglisten .ranking-grid .leader-table th:nth-child(4),
-#ranglisten .ranking-grid .leader-table td:nth-child(4) {
-  width:17%;
-  text-align:center;
-}
-
-#ranglisten .ranking-grid .leader-table th:nth-child(5),
-#ranglisten .ranking-grid .leader-table td:nth-child(5) {
-  width:38%;
-  text-align:left;
-}
-
-#ranglisten .ranking-grid .leader-table td.rank-name {
-  color:#936669;
-  font-weight:700;
-  line-height:1.35;
-}
-
-/* Sammlerrang-Übersicht */
 .rank-overview {
-  margin-top:35px;
-}
-
-.rank-overview h3 {
-  color:#936669;
-  font-size:21px;
-  margin:0 0 7px;
-}
-
-.rank-overview-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-  margin-top:16px;
+  gap:15px;
+  margin-top:22px;
 }
 
 .rank-overview-card {
   background:linear-gradient(145deg,#fffaf8,#f5e5e6);
   border:1px solid #c69b9b;
   border-radius:16px;
-  padding:17px;
-  box-shadow:0 8px 22px #70495814;
-  min-width:0;
+  padding:16px;
+  box-shadow:0 8px 22px #70495818;
 }
 
-.rank-overview-card h4 {
-  margin:0 0 12px;
+.rank-overview-card h3 {
+  margin:0 0 10px;
   color:#936669;
   font-size:18px;
 }
 
-.rank-overview-card table {
-  box-shadow:none;
+.rank-level {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 0;
+  border-bottom:1px solid #ead3d4;
+  font:13px/1.5 system-ui,sans-serif;
+  color:#654d57;
 }
 
-.rank-overview-card th,
-.rank-overview-card td {
-  padding:9px 10px;
-  font-size:12px;
-}
-
-.rank-overview-card td:last-child {
-  font-weight:700;
-  color:#936669;
-}
-
-.rank-overview-card tr:last-child td {
+.rank-level:last-child {
   border-bottom:0;
 }
 
+.rank-level strong {
+  color:#936669;
+  text-align:right;
+}
+
 @media(max-width:700px) {
-  #ranglisten .ranking-grid,
-  .rank-overview-grid {
+  #ranglisten .ranking-grid {
     grid-template-columns:minmax(0,1fr);
   }
 }
@@ -460,6 +433,9 @@ footer {
   .hero p { font-size:14px }
   .card { padding:16px }
   th,td { padding:10px 8px;font-size:12px }
+  .rank-overview {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
@@ -586,7 +562,7 @@ footer {
 <p>Die 10 Spieler mit den meisten Diamanten.</p>
 <div id="diamanten-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="diamanten-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
@@ -597,7 +573,7 @@ footer {
 <p>Die 10 Spieler mit den meisten Royal-Diamanten.</p>
 <div id="royal-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="royal-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
@@ -608,7 +584,7 @@ footer {
 <p>Die 10 Spieler mit den meisten Rubinen.</p>
 <div id="rubin-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="rubin-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
@@ -619,7 +595,7 @@ footer {
 <p>Die 10 Spieler mit den meisten Saphiren.</p>
 <div id="saphir-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="saphir-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
@@ -630,7 +606,7 @@ footer {
 <p>Die 10 Spieler mit den meisten Smaragden.</p>
 <div id="smaragd-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="smaragd-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
@@ -641,109 +617,82 @@ footer {
 <p>Die 10 Spieler mit den meisten Amethysten.</p>
 <div id="amethyst-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesamt</th><th>Sammlerrang</th></tr></thead>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Aktuell</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
 <tbody id="amethyst-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
 </div>
 
-<!-- Übersicht aller Sammlerränge -->
+<h2 style="margin-top:35px;">💎 Sammlerränge – Wann erreichst du den nächsten Rang?</h2>
+<p class="intro">
+  Je mehr Edelsteine du im Laufe deiner Spielzeit sammelst,
+  desto höher steigt dein persönlicher Sammlerrang.
+  Entscheidend ist deine gesamte gesammelte Menge – nicht dein aktueller Kontostand.
+</p>
+
 <div class="rank-overview">
-<h2>💎 Die königlichen Sammlerränge</h2>
-<p class="intro">Hier siehst du, wie viele Edelsteine du insgesamt sammeln musst, um den nächsten Sammlerrang zu erreichen.</p>
-
-<div class="rank-overview-grid">
 
 <article class="rank-overview-card">
-<h4>💎 Diamanten</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>100</td><td>Diamantensammler</td></tr>
-<tr><td>250</td><td>Diamantenjäger</td></tr>
-<tr><td>500</td><td>Diamantenexperte</td></tr>
-<tr><td>1.000</td><td>Diamantenmeister</td></tr>
-<tr><td>2.500</td><td>Diamantenelite</td></tr>
-<tr><td>5.000</td><td>Diamantenlegende</td></tr>
-</tbody>
-</table>
+<h3>💎 Diamanten</h3>
+<div class="rank-level"><span>100 gesammelt</span><strong>Diamantensammler</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Diamantenjäger</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Diamantenexperte</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Diamantenmeister</strong></div>
+<div class="rank-level"><span>2.500 gesammelt</span><strong>Diamantenelite</strong></div>
+<div class="rank-level"><span>5.000 gesammelt</span><strong>Diamantenlegende</strong></div>
 </article>
 
 <article class="rank-overview-card">
-<h4>👑 Royal-Diamanten</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>25</td><td>Königlicher Funke</td></tr>
-<tr><td>100</td><td>Kronenträger</td></tr>
-<tr><td>250</td><td>Juwelenadel</td></tr>
-<tr><td>500</td><td>Kronenmeister</td></tr>
-<tr><td>1.000</td><td>Königliche Legende</td></tr>
-</tbody>
-</table>
+<h3>👑 Royal-Diamanten</h3>
+<div class="rank-level"><span>25 gesammelt</span><strong>Königlicher Funke</strong></div>
+<div class="rank-level"><span>100 gesammelt</span><strong>Kronenträger</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Juwelenadel</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Kronenmeister</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Königliche Legende</strong></div>
 </article>
 
 <article class="rank-overview-card">
-<h4>❤️ Rubine</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>25</td><td>Rubinfunke</td></tr>
-<tr><td>100</td><td>Rubinhüter</td></tr>
-<tr><td>250</td><td>Rubinjünger</td></tr>
-<tr><td>500</td><td>Rubinwächter</td></tr>
-<tr><td>1.000</td><td>Rubinkönig</td></tr>
-</tbody>
-</table>
+<h3>❤️ Rubine</h3>
+<div class="rank-level"><span>25 gesammelt</span><strong>Rubinfunke</strong></div>
+<div class="rank-level"><span>100 gesammelt</span><strong>Rubinhüter</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Rubinjünger</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Rubinwächter</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Rubinkönig</strong></div>
 </article>
 
 <article class="rank-overview-card">
-<h4>💙 Saphire</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>25</td><td>Saphirfunke</td></tr>
-<tr><td>100</td><td>Saphirhüter</td></tr>
-<tr><td>250</td><td>Saphirgelehrter</td></tr>
-<tr><td>500</td><td>Saphirmeister</td></tr>
-<tr><td>1.000</td><td>Saphirfürst</td></tr>
-</tbody>
-</table>
+<h3>💙 Saphire</h3>
+<div class="rank-level"><span>25 gesammelt</span><strong>Saphirfunke</strong></div>
+<div class="rank-level"><span>100 gesammelt</span><strong>Saphirhüter</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Saphirgelehrter</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Saphirmeister</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Saphirfürst</strong></div>
 </article>
 
 <article class="rank-overview-card">
-<h4>💚 Smaragde</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>25</td><td>Smaragdkeim</td></tr>
-<tr><td>100</td><td>Smaragdhüter</td></tr>
-<tr><td>250</td><td>Smaragdsucher</td></tr>
-<tr><td>500</td><td>Smaragdmeister</td></tr>
-<tr><td>1.000</td><td>Smaragdmonarch</td></tr>
-</tbody>
-</table>
+<h3>💚 Smaragde</h3>
+<div class="rank-level"><span>25 gesammelt</span><strong>Smaragdkeim</strong></div>
+<div class="rank-level"><span>100 gesammelt</span><strong>Smaragdhüter</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Smaragdsucher</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Smaragdmeister</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Smaragdmonarch</strong></div>
 </article>
 
 <article class="rank-overview-card">
-<h4>💜 Amethyste</h4>
-<table>
-<thead><tr><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
-<tbody>
-<tr><td>25</td><td>Amethystfunke</td></tr>
-<tr><td>100</td><td>Amethysthüter</td></tr>
-<tr><td>250</td><td>Amethystkenner</td></tr>
-<tr><td>500</td><td>Amethystmeister</td></tr>
-<tr><td>1.000</td><td>Amethystorakel</td></tr>
-</tbody>
-</table>
+<h3>💜 Amethyste</h3>
+<div class="rank-level"><span>25 gesammelt</span><strong>Amethystfunke</strong></div>
+<div class="rank-level"><span>100 gesammelt</span><strong>Amethysthüter</strong></div>
+<div class="rank-level"><span>250 gesammelt</span><strong>Amethystkenner</strong></div>
+<div class="rank-level"><span>500 gesammelt</span><strong>Amethystmeister</strong></div>
+<div class="rank-level"><span>1.000 gesammelt</span><strong>Amethystorakel</strong></div>
 </article>
 
 </div>
-</div>
 
-<p class="note">Hinweis: Jede Edelsteinart wird separat gewertet. Die Ranglisten werden nach dem aktuellen Bestand sortiert. Der Sammlerrang richtet sich nach der insgesamt gesammelten Menge. Die Anzeige aktualisiert sich automatisch, sobald neue Daten aus Streamer.bot synchronisiert wurden.</p>
+<p class="note">
+  Hinweis: Jede Edelsteinart wird separat gewertet. Der aktuelle Bestand ist nicht dasselbe wie die insgesamt gesammelte Menge. Die Sammlerränge richten sich ausschließlich nach der Gesamtmenge.
+</p>
 </section>
 
 <section class="section" id="belohnungen">
