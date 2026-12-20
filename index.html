@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -360,32 +361,39 @@ footer {
 
 #ranglisten .ranking-grid .leader-table th,
 #ranglisten .ranking-grid .leader-table td {
-  padding:10px 8px;
+  padding:10px 6px;
   vertical-align:top;
-  overflow-wrap:break-word;
+  overflow-wrap:anywhere;
   white-space:normal;
+  font-size:11px;
 }
 
 #ranglisten .ranking-grid .leader-table th:first-child,
 #ranglisten .ranking-grid .leader-table td:first-child {
-  width:12%;
+  width:9%;
   text-align:center;
 }
 
 #ranglisten .ranking-grid .leader-table th:nth-child(2),
 #ranglisten .ranking-grid .leader-table td:nth-child(2) {
-  width:25%;
+  width:19%;
 }
 
 #ranglisten .ranking-grid .leader-table th:nth-child(3),
 #ranglisten .ranking-grid .leader-table td:nth-child(3) {
-  width:20%;
+  width:17%;
   text-align:center;
 }
 
-#ranglisten .ranking-grid .leader-table th:last-child,
-#ranglisten .ranking-grid .leader-table td:last-child {
-  width:43%;
+#ranglisten .ranking-grid .leader-table th:nth-child(4),
+#ranglisten .ranking-grid .leader-table td:nth-child(4) {
+  width:17%;
+  text-align:center;
+}
+
+#ranglisten .ranking-grid .leader-table th:nth-child(5),
+#ranglisten .ranking-grid .leader-table td:nth-child(5) {
+  width:38%;
   text-align:left;
   white-space:normal;
 }
@@ -534,8 +542,8 @@ footer {
 <p>Die 10 Spieler mit den meisten Diamanten.</p>
 <div id="diamanten-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Diamanten</th><th>Sammlerrang</th></tr></thead>
-<tbody id="diamanten-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Diamanten</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="diamanten-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
@@ -545,8 +553,8 @@ footer {
 <p>Die 10 Spieler mit den meisten Royal-Diamanten.</p>
 <div id="royal-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Royal-Diamanten</th><th>Sammlerrang</th></tr></thead>
-<tbody id="royal-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Royal-Diamanten</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="royal-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
@@ -556,8 +564,8 @@ footer {
 <p>Die 10 Spieler mit den meisten Rubinen.</p>
 <div id="rubin-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Rubine</th><th>Sammlerrang</th></tr></thead>
-<tbody id="rubin-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Rubine</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="rubin-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
@@ -567,8 +575,8 @@ footer {
 <p>Die 10 Spieler mit den meisten Saphiren.</p>
 <div id="saphir-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Saphire</th><th>Sammlerrang</th></tr></thead>
-<tbody id="saphir-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Saphire</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="saphir-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
@@ -578,8 +586,8 @@ footer {
 <p>Die 10 Spieler mit den meisten Smaragden.</p>
 <div id="smaragd-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Smaragde</th><th>Sammlerrang</th></tr></thead>
-<tbody id="smaragd-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Smaragde</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="smaragd-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
@@ -589,14 +597,14 @@ footer {
 <p>Die 10 Spieler mit den meisten Amethysten.</p>
 <div id="amethyst-status" class="leader-status">Rangliste wird geladen …</div>
 <table class="leader-table">
-<thead><tr><th>Platz</th><th>Spieler</th><th>Amethyste</th><th>Sammlerrang</th></tr></thead>
-<tbody id="amethyst-ranking"><tr><td colspan="4">Daten werden geladen …</td></tr></tbody>
+<thead><tr><th>Platz</th><th>Spieler</th><th>Amethyste</th><th>Gesammelt</th><th>Sammlerrang</th></tr></thead>
+<tbody id="amethyst-ranking"><tr><td colspan="5">Daten werden geladen …</td></tr></tbody>
 </table>
 </article>
 
 </div>
 
-<p class="note">Hinweis: Jede Edelsteinart wird separat gewertet. Die Anzeige aktualisiert sich automatisch, sobald neue Daten aus Streamer.bot synchronisiert wurden.</p>
+<p class="note">Hinweis: Jede Edelsteinart wird separat gewertet. Der aktuelle Bestand und die insgesamt gesammelte Menge werden getrennt angezeigt. Der Sammlerrang richtet sich nach der insgesamt gesammelten Menge. Die Anzeige aktualisiert sich automatisch, sobald neue Daten aus Streamer.bot synchronisiert wurden.</p>
 </section>
 
 <section class="section" id="belohnungen">
@@ -752,7 +760,7 @@ Ein Community-Spiel für den Chat.
       .slice(0,10);
 
     if (!sorted.length) {
-      tbody.innerHTML = '<tr><td colspan="4">Noch keine Spieler vorhanden.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5">Noch keine Spieler vorhanden.</td></tr>';
       return;
     }
 
@@ -771,13 +779,15 @@ Ein Community-Spiel für den Chat.
       );
 
       const value = Number(player[field]) || 0;
-      const rank = getRank(player[totalField], thresholds, names);
+      const total = Number(player[totalField]) || 0;
+      const rank = getRank(total, thresholds, names);
 
       return `
         <tr>
           <td>${index + 1}</td>
           <td>${name}</td>
           <td>${value.toLocaleString('de-DE')}</td>
+          <td>${total.toLocaleString('de-DE')}</td>
           <td class="rank-name">${rank}</td>
         </tr>
       `;
